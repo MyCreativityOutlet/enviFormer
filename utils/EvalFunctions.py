@@ -377,8 +377,8 @@ def pathway_analysis(test_output, threshold, args):
 
         # Prune nodes below the threshold
         prune_graph(predicted_graph, threshold)
-        p_way_score, intermediates = compare_pathways(true_graph, predicted_graph)
-        scores.append(p_way_score)
+        p_way_score, p_way_precision, p_way_recall, _ = compare_pathways(true_graph, predicted_graph)
+        scores.append((p_way_score, p_way_precision, p_way_recall))
 
     return threshold, scores
 
@@ -420,7 +420,8 @@ def multi_gen_examples():
         true_path = data["true_path"]
         pred_path = data["pred_path"]
         expected_results = data["results"]
-        results, intermediates = compare_pathways(true_path, pred_path)
+        final_score, precision, recall, _ = compare_pathways(true_path, pred_path)
+        results = [final_score, precision, recall]
         results = [round(r, 4) for r in results]
         for i, r in enumerate(results):
             pass_metric = "PASS" if r == expected_results[i] else "FAILED"
